@@ -1,0 +1,672 @@
+:root {
+    --primary-color: #E4EEF0;
+    --secondary-color: #075056;
+    --accent-color: #FF5B04;
+    --text-color: #16232A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body,
+html {
+    background-color: var(--primary-color);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    background-color: var(--text-color);
+}
+
+header h1,
+header b {
+    font-family: "Just Another Hand", cursive;
+    font-weight: 400;
+    font-size: 4rem;
+}
+
+header b {
+    color: var(--accent-color);
+}
+
+header #logo {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+
+/* INÍCIO */
+.inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.inicio h1 {
+    font-size: 3rem;
+    font-weight: 100;
+    color: var(--text-color);
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.hero-content {
+    position: relative;
+    width: 500px;
+    height: 350px;
+    margin: 0 auto;
+    margin-bottom: 350px;
+}
+
+.hero-content img,
+.hero-content svg {
+    position: absolute;
+}
+
+.lixeira {
+    width: 2000px;
+    top: -20%;
+    right: -145%;
+    z-index: 2;
+}
+
+.emoji {
+    width: 200px;
+    top: 18%;
+    left: 8%;
+    z-index: 1;
+}
+
+.binoculo {
+    width: 160px;
+    top: 110%;
+    right: 15%;
+    z-index: 3;
+}
+
+.hero-content::before {
+    content: "";
+    position: absolute;
+    top: 120%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 750px;
+    height: 750px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(7, 80, 86, 0.6) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.inicio h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text-color);
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.inicio p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-color);
+    text-align: center;
+    margin-top: .2rem;
+}
+
+.inicio #scroll {
+    color: var(--accent-color);
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.inicio #seta {
+    margin-top: 1.2rem;
+}
+
+/* REGISTRO DE DENÚNCIA */
+.denuncia {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    align-items: center;
+    background-color: var(--secondary-color);
+    max-width: 1000px;
+    width: 90%;
+    height: 800px;
+    margin: auto;
+    border-radius: 20px;
+    margin-top: 60px;
+}
+
+.denuncia #denuncia-container {
+    align-items: center;
+}
+
+.denuncia h2 {
+    font-family: "Just Another Hand", cursive;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 3rem;
+    color: var(--accent-color);
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.denuncia .form form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin: 0 auto;
+}
+
+.form {
+    width: 100%;
+    max-width: 800px;
+}
+
+#desc::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#desc::-webkit-input-placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#desc:-ms-input-placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#loc::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#loc::-webkit-input-placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#loc:-ms-input-placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#data:invalid {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#data:valid {
+    color: white;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.campo label {
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.campo input,
+.campo textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: transparent;
+    color: #fff;
+    resize: none;
+}
+
+.campo:nth-child(3) {
+    grid-column: span 2;
+}
+
+.upload-box {
+    grid-column: span 2;
+    height: 200px;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.upload-box span {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.upload-box .plus {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+/* RANKING DE DENÚNCIAS */
+.ranking {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin: auto;
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.ranking h2 {
+    font-family: "Just Another Hand", cursive;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 3rem;
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+.ranking p {
+    font-family: "Poppins", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    padding-bottom: 60px;
+}
+
+.ranking table {
+    margin: auto;
+}
+
+.ranking table th {
+    font-family: "Just Another Hand", cursive;
+    font-size: 36px;
+    font-weight: 300;
+}
+
+.ranking table {
+    margin: auto;
+    border-collapse: collapse;
+    position: relative;
+}
+
+.ranking table::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+    transform: translateX(-50%);
+}
+
+.ranking table th,
+.ranking table td {
+    padding: 30px 200px;
+    text-align: center;
+}
+
+.ranking table td {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* RODAPÉ */
+footer p {
+    font-weight: 200;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px 10px;
+    color: var(--primary-color);
+    background-color: var(--text-color);
+}
+
+/* Mobile padrão */
+@media (max-width: 768px) {
+
+    /* INICIO */
+    .inicio h1 {
+        font-size: 2.2rem;
+        font-weight: 100;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .inicio h2 {
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    .inicio p {
+        font-size: .9rem;
+        font-weight: 400;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: .2rem;
+        padding: 0 30px;
+    }
+
+    .inicio h2 #scroll {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: .2rem;
+        padding: 0 20px;
+    }
+
+    .lixeira {
+        width: 1800px;
+        top: -25%;
+        right: -130%;
+        z-index: 2;
+    }
+
+    /* DENUNCIA */
+    .denuncia h2 {
+        padding: 40px;
+    }
+
+    .form {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    /* RANKING */
+    .ranking h2 {
+        font-family: "Just Another Hand", cursive;
+        text-transform: uppercase;
+        font-weight: 500;
+        font-size: 2.4rem;
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .ranking p {
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        padding: 0px 100px 40px 100px;
+    }
+
+    .ranking table th {
+        font-family: "Just Another Hand", cursive;
+        font-size: 2rem;
+        font-weight: 300;
+    }
+
+    .ranking table th,
+    .ranking table td {
+        padding: 30px 140px;
+        text-align: center;
+    }
+
+    /* FOOTER */
+    footer p {
+        font-weight: 200;
+        font-size: .7rem;
+        text-align: center;
+        padding: 10px 10px;
+        color: var(--primary-color);
+        background-color: var(--text-color);
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+
+    /* HEADER */
+    header #logo h1,
+    header #logo b {
+        font-size: 3.5rem;
+    }
+
+    /* INICIO */
+    .inicio h1 {
+        font-size: 1.4rem;
+        font-weight: 200;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .inicio h2 {
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 1.5rem;
+        padding: 0 20px;
+    }
+
+    .inicio p {
+        font-size: .8rem;
+        font-weight: 400;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 20px;
+        padding: 0 20px;
+    }
+
+    .inicio h2#scroll {
+        font-size: .9rem;
+        font-weight: 400;
+        color: var(--accent-color);
+        text-align: center;
+        margin-top: 10px;
+        padding: 0 20px;
+    }
+
+    .lixeira {
+        width: 1000px;
+        top: -25%;
+        right: -45%;
+        z-index: 2;
+    }
+
+    /* DENUNCIA */
+    .denuncia {
+        padding: 20px;
+        height: auto;
+    }
+
+    .denuncia h2 {
+        padding: 20px;
+    }
+
+    .campo:nth-child(1) {
+        grid-column: span 2;
+    }
+
+    .campo:nth-child(2) {
+        grid-column: span 2;
+    }
+
+    .denuncia .form form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 0 auto;
+    }
+
+    .upload-box {
+        height: 150px;
+    }
+
+    .form {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* RANKING */
+    .ranking h2 {
+        font-family: "Just Another Hand", cursive;
+        text-transform: uppercase;
+        font-weight: 500;
+        font-size: 2.4rem;
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .ranking p {
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        padding: 0px 20px 40px 20px;
+    }
+
+    .ranking table th {
+        font-family: "Just Another Hand", cursive;
+        font-size: 2rem;
+        font-weight: 300;
+    }
+
+    .ranking table th,
+    .ranking table td {
+        padding: 30px 80px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    /* FOOTER */
+    footer p {
+        font-weight: 200;
+        font-size: .6rem;
+        text-align: center;
+        padding: 10px 10px;
+        color: var(--primary-color);
+        background-color: var(--text-color);
+    }
+
+}
+
+@media (max-width: 394px) {
+
+    /* HEADER */
+    header #logo h1,
+    header #logo b {
+        font-size: 3rem;
+    }
+
+    /* INICIO */
+    .inicio h1 {
+        font-size: 1rem;
+        font-weight: 200;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .lixeira {
+        width: 800px;
+        top: -50%;
+        right: -20%;
+        z-index: 2;
+    }
+
+    .emoji {
+        width: 200px;
+        top: 5%;
+        left: 8%;
+        z-index: 1;
+    }
+
+    .binoculo {
+        width: 150px;
+        top: 80%;
+        right: 30%;
+        z-index: 3;
+    }
+
+    .hero-content {
+        margin-bottom: 150px;
+    }
+
+    .inicio h2 {
+        font-size: .9rem;
+    }
+
+    .inicio p {
+        font-size: .7rem;
+        font-weight: 400;
+        color: var(--text-color);
+        text-align: center;
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+
+    .inicio h2#scroll {
+        font-size: .8rem;
+        font-weight: 400;
+        color: var(--accent-color);
+        text-align: center;
+        margin-top: 10px;
+        padding: 0 20px;
+    }
+
+    /* DENUNCIA */
+    .denuncia h2 {
+        font-size: 2.4rem;
+    }
+
+    .form form label {
+        font-size: 1rem;
+    }
+
+    .form form span {
+        font-size: .75rem;
+    }
+
+    .form form .upload-box .plus {
+        font-size: 1.5rem;
+    }
+
+    /* RANKING */
+    .ranking h2 {
+        font-size: 2.2rem;
+        padding-bottom: 10px;
+    }
+
+    .ranking p {
+        font-size: 0.9rem;
+        font-family: "Poppins", sans-serif;
+        font-weight: 300;
+        padding: 0px 70px 40px 70px;
+    }
+
+    .ranking table th {
+        font-family: "Just Another Hand", cursive;
+        font-size: 2rem;
+        font-weight: 300;
+    }
+
+    .ranking table th,
+    .ranking table td {
+        padding: 30px 70px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+
+    /* FOOTER */
+    footer p {
+        font-weight: 200;
+        font-size: .7rem;
+        text-align: center;
+        padding: 20px 20px;
+        color: var(--primary-color);
+        background-color: var(--text-color);
+    }
+}
