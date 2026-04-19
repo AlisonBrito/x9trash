@@ -1,0 +1,26 @@
+{
+  "name": "x9trash",
+  "version": "1.0.0",
+  "description": "Landing page responsiva para registro de denúncias ambientais.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlisonBrito/x9trash.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AlisonBrito/x9trash/issues"
+  },
+  "homepage": "https://github.com/AlisonBrito/x9trash#readme",
+  "dependencies": {
+    "axios": "^1.15.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

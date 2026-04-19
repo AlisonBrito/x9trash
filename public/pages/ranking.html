@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Geral | X9 Trash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script type="module">
+        import { getAllReports } from '../js/services/get_all_reports.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            getAllReports();
+        });
+    </script>
+</head>
+<body class="ranking-page">
+    <header>
+        <div id="logo">
+            <h1><a href="../index.html" style="text-decoration: none; color: inherit; font-family: Just Another Hand, cursive;"><b>X9</b> Trash</a></h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="ranking">
+            <div class="container">
+                <div class="ranking-header">
+                    <h2>Ranking Geral</h2>
+                    <p>Confira a lista completa de bairros e o engajamento da comunidade na fiscalização ambiental.</p>
+                </div>
+
+                <div class="table-container">
+                    <table id="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>Logradouro</th>
+                                <th>Bairro</th>
+                                <th>Cidade</th>
+                                <th>Estado</th>
+                                <th>Reportado em:</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="full-ranking-body">
+                            <tr>
+                                <td><strong>1º</strong></td>
+                                <td>Centro</td>
+                                <td>São Paulo / SP</td>
+                                <td>154</td>
+                                <td><span class="badge">Crítico</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2º</strong></td>
+                                <td>Itaquera</td>
+                                <td>São Paulo / SP</td>
+                                <td>98</td>
+                                <td><span class="badge">Alerta</span></td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+
+                <div id="pagination-controls" style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 2rem;">
+                </div>
+
+                <div class="hero-btns" style="justify-content: center; margin-top: 3rem;">
+                    <a href="../index.html" class="btn-secondary">Voltar para Início</a>
+                    <a href="../index.html#denuncia" class="btn-primary">Registrar Nova Denúncia</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 X9 Trash - Conscientização e Sustentabilidade.</p>
+    </footer>
+</body>
+</html>

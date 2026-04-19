@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Denúncia | X9 Trash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script src="/js/services/handle_report_details.js" type="module"></script>
+    <style>
+        .report-view { padding: 4rem 0; min-height: 80vh; display: flex; align-items: center; }
+        .report-card { 
+            background: var(--secondary); 
+            color: white; 
+            padding: 2.5rem; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .report-card h2 { font-family: 'Just Another Hand', cursive; font-size: 3.5rem; color: var(--accent); margin-bottom: 2rem; text-align: center; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .info-item { display: flex; flex-direction: column; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+        .info-item.full { grid-column: span 2; border: none; }
+        
+        .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 600; }
+        .value { font-size: 1.1rem; font-weight: 400; margin-top: 4px; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: var(--dark-bg);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } .info-item { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo"><a href="/" style="text-decoration: none; color: inherit;"><h1><b>X9</b> Trash</h1></a></div>
+    </header>
+
+    <main class="report-view">
+        <div class="container">
+            <div class="report-card">
+                <h2>Detalhes da Denúncia</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Cidade / UF</span>
+                        <span class="value" id="view-city">...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Bairro</span>
+                        <span class="value" id="view-neighbourhood">...</span>
+                    </div>
+                    <div class="info-item full">
+                        <span class="label">Logradouro</span>
+                        <span class="value" id="view-street">...</span>
+                    </div>
+                    <div class="info-item full">
+                        <span class="label">Descrição do Ocorrido</span>
+                        <span class="value" id="view-desc">...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Criado em</span>
+                        <span class="value" id="view-date">...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Status Atual</span>
+                        <div id="view-status" class="status-badge">Análise Pendente</div>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; text-align: center;">
+                    <a href="/" class="btn-secondary" style="border-color: white; color: white;">Voltar ao Início</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
