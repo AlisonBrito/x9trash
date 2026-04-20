@@ -12,50 +12,45 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 
-app.post('/reports', async(req, res) => {
-    try{
+app.post('/reports', async (req, res) => {
+    try {
         const response = await axios.post(`${RAILS_API_URL}/reports`, req.body);
-
         res.status(201).json(response.data);
-
-    }catch{
+    } catch (error) {
+        console.error("Erro no POST /reports:", error.message);
         res.status(error.response?.status || 500).json(error.response?.data || { error: 'Internal Server Error' });
     }
 });
 
 
-app.get('/reports', async(req, res) => {
-    try{
+app.get('/reports', async (req, res) => {
+    try {
         const { page } = req.query;
-        
-        console.log('pagina:', page)
-        console.log('O que chegou da requisição:', req);
-        console.log('O que vamos devolver: ', res);
-
         const response = await axios.get(`${RAILS_API_URL}/reports`, {
             params: { page: page }
         });
-
         res.status(200).json(response.data);
-    }catch(error){
+    } catch (error) {
+        console.error("Erro no GET /reports:", error.message);
         res.status(error.response?.status || 500).json(error.response?.data || { error: 'Internal Server Error' });
     }
 });
 
-app.get('/reports/:slug', async(req, res) => {
+app.get('/api-data/reports/:slug', async (req, res) => {
     try {
         const { slug } = req.params;
         const response = await axios.get(`${RAILS_API_URL}/reports/${slug}`);
-        
-        const filePath = path.resolve(__dirname, 'public', 'pages', 'report_detail.html');
-        res.sendFile(filePath);
+        res.json(response.data);
     } catch (error) {
-        console.error("Erro ao buscar denúncia:", error);
-        res.status(500).send("Erro interno no servidor.");
-    }    
-})
+        res.status(404).json({ error: "Denúncia não encontrada" });
+    }
+});
 
+app.get('/reports/:slug', (req, res) => {
+    const filePath = path.resolve(__dirname, 'public', 'pages', 'report_detail.html');
+    res.sendFile(filePath);
+});
 
 app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-})
+    console.log(`Node rodando em http://localhost:${PORT}`);
+});

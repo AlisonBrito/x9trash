@@ -12,7 +12,7 @@ export const getMostReporteds = async() => {
 
         table.innerHTML = '';
 
-        Object.entries(data.stats).forEach(([key, count]) => {
+        Object.entries(stats).forEach(([key, count]) => {
             const [state, city, neighbourhood] = JSON.parse(key);
 
             const row = `

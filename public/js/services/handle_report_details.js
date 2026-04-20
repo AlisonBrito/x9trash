@@ -5,7 +5,7 @@ export const handleLoadReportDetails = async() => {
     if(!slug) return;
 
     try {
-        const response = await fetch(`http://localhost:3000/reports/${slug}`);
+        const response = await fetch(`/api-data/reports/${slug}`);
         const data = await response.json();
 
         const date = new Date(data.created_at).toLocaleDateString('pt-BR', {
