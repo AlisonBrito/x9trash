@@ -14,7 +14,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/reports', async (req, res) => {
     try {
-        const response = await axios.post(`${RAILS_API_URL}/reports`, req.body);
+        const response = await axios.post(`${RAILS_API_URL}/reports`, req.body, {
+            headers: { 
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            }
+        });
         res.status(201).json(response.data);
     } catch (error) {
         console.error("Erro no POST /reports:", error.message);
@@ -27,7 +32,11 @@ app.get('/reports', async (req, res) => {
     try {
         const { page } = req.query;
         const response = await axios.get(`${RAILS_API_URL}/reports`, {
-            params: { page: page }
+            params: { page: page },
+            headers: { 
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            }
         });
         res.status(200).json(response.data);
     } catch (error) {
@@ -39,7 +48,12 @@ app.get('/reports', async (req, res) => {
 app.get('/api-data/reports/:slug', async (req, res) => {
     try {
         const { slug } = req.params;
-        const response = await axios.get(`${RAILS_API_URL}/reports/${slug}`);
+        const response = await axios.get(`${RAILS_API_URL}/reports/${slug}`, {
+            headers: { 
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            }
+        });
         res.json(response.data);
     } catch (error) {
         res.status(404).json({ error: "Denúncia não encontrada" });
