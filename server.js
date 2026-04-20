@@ -29,8 +29,11 @@ app.get('/reports', async(req, res) => {
         const { page } = req.query;
         
         console.log('pagina:', page)
+        console.log('O que chegou da requisição:', req);
+        console.log('O que vamos devolver: ', res);
+
         const response = await axios.get(`${RAILS_API_URL}/reports`, {
-            params: {page: page}
+            params: { page: page }
         });
 
         res.status(200).json(response.data);
